@@ -1,0 +1,941 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portafolio Clínico Digital — Nutrición & Metabolismo</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0a1628;
+    --blue-deep: #1a3a5c;
+    --blue-mid: #1e5799;
+    --blue-accent: #2980b9;
+    --blue-light: #5dade2;
+    --teal: #1abc9c;
+    --teal-soft: #d1f0e8;
+    --gray-900: #1c2333;
+    --gray-700: #3d4a5c;
+    --gray-500: #6b7a91;
+    --gray-300: #c5cdd8;
+    --gray-100: #f0f4f8;
+    --gray-50: #f8fafc;
+    --white: #ffffff;
+    --danger: #e74c3c;
+    --warn: #f39c12;
+    --success: #27ae60;
+    --shadow-sm: 0 2px 8px rgba(10,22,40,0.08);
+    --shadow-md: 0 4px 20px rgba(10,22,40,0.12);
+    --shadow-lg: 0 8px 40px rgba(10,22,40,0.18);
+    --radius: 12px;
+    --radius-lg: 20px;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--gray-50);
+    color: var(--gray-900);
+    line-height: 1.7;
+    font-size: 15px;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+    background: rgba(10,22,40,0.96);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 40px; height: 64px;
+  }
+  .nav-brand {
+    display: flex; align-items: center; gap: 10px;
+    font-family: 'Playfair Display', serif;
+    color: var(--white); font-size: 1.1rem; font-weight: 600; text-decoration: none;
+  }
+  .nav-brand span {
+    display: inline-block; width: 32px; height: 32px;
+    background: linear-gradient(135deg, var(--blue-accent), var(--teal));
+    border-radius: 8px; display: flex; align-items: center; justify-content: center;
+    font-size: 16px;
+  }
+  .nav-links { display: flex; gap: 6px; list-style: none; }
+  .nav-links a {
+    color: rgba(255,255,255,0.7); text-decoration: none; font-size: 0.875rem;
+    font-weight: 500; padding: 8px 16px; border-radius: 8px;
+    transition: all 0.2s;
+  }
+  .nav-links a:hover, .nav-links a.active {
+    color: var(--white); background: rgba(255,255,255,0.1);
+  }
+  .btn-print {
+    background: linear-gradient(135deg, var(--blue-accent), var(--teal));
+    color: var(--white); border: none; padding: 9px 20px;
+    border-radius: 8px; font-size: 0.875rem; font-weight: 600;
+    cursor: pointer; display: flex; align-items: center; gap: 8px;
+    transition: opacity 0.2s; font-family: 'DM Sans', sans-serif;
+  }
+  .btn-print:hover { opacity: 0.88; }
+
+  /* ── HERO ── */
+  #inicio {
+    min-height: 100vh; display: flex; align-items: center;
+    background: linear-gradient(150deg, var(--navy) 0%, var(--blue-deep) 55%, #0e3d62 100%);
+    padding: 100px 40px 60px;
+    position: relative; overflow: hidden;
+  }
+  #inicio::before {
+    content: ''; position: absolute; inset: 0;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  }
+  #inicio::after {
+    content: '';
+    position: absolute; right: -120px; top: 50%; transform: translateY(-50%);
+    width: 560px; height: 560px;
+    background: radial-gradient(circle, rgba(41,128,185,0.18) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+  .hero-inner { max-width: 1100px; margin: 0 auto; position: relative; z-index: 1; }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.15);
+    color: var(--blue-light); font-size: 0.8rem; font-weight: 600; letter-spacing: 0.08em;
+    text-transform: uppercase; padding: 6px 14px; border-radius: 100px; margin-bottom: 24px;
+  }
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.4rem, 5vw, 3.8rem);
+    color: var(--white); line-height: 1.15; margin-bottom: 20px;
+  }
+  .hero-title em { font-style: italic; color: var(--blue-light); }
+  .hero-sub {
+    color: rgba(255,255,255,0.65); font-size: 1.05rem; max-width: 580px;
+    margin-bottom: 36px; font-weight: 300;
+  }
+  .hero-cards {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 14px; max-width: 700px;
+  }
+  .hero-card {
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: var(--radius); padding: 18px 20px;
+  }
+  .hero-card-num {
+    font-family: 'DM Mono', monospace; font-size: 1.8rem; font-weight: 500;
+    color: var(--teal); line-height: 1;
+  }
+  .hero-card-label { color: rgba(255,255,255,0.6); font-size: 0.8rem; margin-top: 4px; }
+
+  /* ── SECTIONS ── */
+  .section { padding: 80px 40px; }
+  .section-inner { max-width: 1100px; margin: 0 auto; }
+  .section-header { margin-bottom: 48px; }
+  .section-eyebrow {
+    font-family: 'DM Mono', monospace; font-size: 0.75rem; font-weight: 500;
+    letter-spacing: 0.12em; text-transform: uppercase; color: var(--blue-accent);
+    margin-bottom: 10px;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 3.5vw, 2.6rem); color: var(--navy); line-height: 1.2;
+  }
+  .section-title span { color: var(--blue-accent); }
+
+  /* ── TABS ── */
+  .tabs-wrapper { background: var(--white); border-radius: var(--radius-lg); box-shadow: var(--shadow-md); overflow: hidden; }
+  .tabs-header {
+    display: flex; background: var(--gray-100);
+    border-bottom: 2px solid var(--gray-300);
+  }
+  .tab-btn {
+    flex: 1; padding: 18px 20px; border: none; background: transparent;
+    font-family: 'DM Sans', sans-serif; font-size: 0.875rem; font-weight: 600;
+    color: var(--gray-500); cursor: pointer; transition: all 0.25s;
+    position: relative; border-bottom: 3px solid transparent;
+    margin-bottom: -2px; display: flex; align-items: center; justify-content: center; gap: 10px;
+  }
+  .tab-btn:hover { color: var(--blue-accent); background: rgba(41,128,185,0.05); }
+  .tab-btn.active {
+    color: var(--blue-accent); background: var(--white);
+    border-bottom-color: var(--blue-accent);
+  }
+  .tab-num {
+    width: 26px; height: 26px; border-radius: 50%;
+    background: var(--gray-300); color: var(--gray-700);
+    font-size: 0.75rem; display: flex; align-items: center; justify-content: center;
+    transition: all 0.25s;
+  }
+  .tab-btn.active .tab-num { background: var(--blue-accent); color: var(--white); }
+
+  .tab-panel { display: none; padding: 40px; animation: fadeIn 0.3s ease; }
+  .tab-panel.active { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+  /* ── CASE STRUCTURE ── */
+  .case-header {
+    display: flex; align-items: flex-start; gap: 20px;
+    background: linear-gradient(135deg, var(--navy), var(--blue-deep));
+    border-radius: var(--radius); padding: 28px; margin-bottom: 32px; color: var(--white);
+  }
+  .case-avatar {
+    width: 60px; height: 60px; border-radius: 50%; flex-shrink: 0;
+    background: linear-gradient(135deg, var(--blue-accent), var(--teal));
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.5rem;
+  }
+  .case-title { font-family: 'Playfair Display', serif; font-size: 1.5rem; color: var(--white); margin-bottom: 6px; }
+  .case-meta { display: flex; gap: 16px; flex-wrap: wrap; }
+  .case-tag {
+    font-size: 0.78rem; padding: 3px 10px; border-radius: 100px;
+    background: rgba(255,255,255,0.12); color: rgba(255,255,255,0.85);
+    font-family: 'DM Mono', monospace;
+  }
+
+  .accordion { display: flex; flex-direction: column; gap: 12px; }
+  .accordion-item {
+    border: 1px solid var(--gray-200, #e2e8f0); border-radius: var(--radius); overflow: hidden;
+  }
+  .accordion-btn {
+    width: 100%; padding: 16px 20px; background: var(--gray-50);
+    border: none; cursor: pointer; text-align: left;
+    font-family: 'DM Sans', sans-serif; font-size: 0.95rem; font-weight: 600;
+    color: var(--blue-deep); display: flex; align-items: center; gap: 12px;
+    transition: background 0.2s;
+  }
+  .accordion-btn:hover { background: var(--gray-100); }
+  .accordion-btn.open { background: var(--blue-deep); color: var(--white); }
+  .accordion-icon {
+    width: 28px; height: 28px; border-radius: 8px; flex-shrink: 0;
+    background: rgba(41,128,185,0.15); color: var(--blue-accent);
+    display: flex; align-items: center; justify-content: center; font-size: 0.9rem;
+    transition: all 0.2s;
+  }
+  .accordion-btn.open .accordion-icon { background: rgba(255,255,255,0.15); color: var(--white); }
+  .accordion-arrow { margin-left: auto; transition: transform 0.25s; font-size: 0.75rem; }
+  .accordion-btn.open .accordion-arrow { transform: rotate(180deg); }
+  .accordion-body {
+    display: none; padding: 24px; border-top: 1px solid var(--gray-200, #e2e8f0);
+    background: var(--white); animation: fadeIn 0.2s ease;
+  }
+  .accordion-body.open { display: block; }
+
+  /* ── CONTENT STYLES ── */
+  h4 { font-size: 0.875rem; font-weight: 700; color: var(--blue-deep); margin: 0 0 10px; text-transform: uppercase; letter-spacing: 0.05em; }
+  p { margin-bottom: 14px; color: var(--gray-700); }
+  p:last-child { margin-bottom: 0; }
+  ul, ol { padding-left: 22px; margin-bottom: 14px; color: var(--gray-700); }
+  li { margin-bottom: 6px; }
+  strong { color: var(--gray-900); font-weight: 600; }
+
+  /* ── TABLES ── */
+  .table-wrapper { overflow-x: auto; margin: 16px 0; border-radius: var(--radius); border: 1px solid var(--gray-300); }
+  table { width: 100%; border-collapse: collapse; font-size: 0.875rem; }
+  thead tr { background: var(--blue-deep); color: var(--white); }
+  th { padding: 12px 16px; text-align: left; font-weight: 600; font-size: 0.82rem; letter-spacing: 0.04em; white-space: nowrap; }
+  td { padding: 11px 16px; border-bottom: 1px solid var(--gray-100); vertical-align: middle; }
+  tbody tr:last-child td { border-bottom: none; }
+  tbody tr:nth-child(even) { background: var(--gray-50); }
+  .tag-val { display: inline-flex; align-items: center; gap: 6px; font-family: 'DM Mono', monospace; font-size: 0.875rem; font-weight: 500; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+  .dot-danger { background: var(--danger); }
+  .dot-warn { background: var(--warn); }
+  .dot-ok { background: var(--success); }
+
+  /* ── ROUTE DIAGRAM ── */
+  .route-box {
+    background: linear-gradient(135deg, #f0f8ff, #e8f4fd);
+    border: 1px solid #b3d9f2; border-radius: var(--radius); padding: 24px; margin: 16px 0;
+  }
+  .route-flow {
+    display: flex; align-items: center; flex-wrap: wrap; gap: 0;
+    font-size: 0.82rem; font-family: 'DM Mono', monospace;
+  }
+  .route-node {
+    background: var(--white); border: 2px solid var(--blue-accent);
+    border-radius: 8px; padding: 8px 14px; color: var(--blue-deep); font-weight: 500;
+    white-space: nowrap;
+  }
+  .route-node.highlight { background: var(--blue-accent); color: var(--white); }
+  .route-node.danger { border-color: var(--danger); color: var(--danger); }
+  .route-arrow { padding: 0 10px; color: var(--gray-500); font-size: 1rem; }
+
+  /* ── INFO CARDS ── */
+  .info-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin: 16px 0; }
+  .info-card {
+    background: var(--gray-50); border: 1px solid var(--gray-300);
+    border-radius: var(--radius); padding: 16px;
+  }
+  .info-card-label { font-size: 0.75rem; font-weight: 700; color: var(--gray-500); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 4px; }
+  .info-card-value { font-size: 1rem; font-weight: 600; color: var(--blue-deep); }
+
+  /* ── HIGHLIGHT BOXES ── */
+  .callout {
+    display: flex; gap: 14px; padding: 16px 20px;
+    border-radius: var(--radius); margin: 16px 0;
+  }
+  .callout-info { background: #e8f4fd; border-left: 4px solid var(--blue-accent); }
+  .callout-warn { background: #fef9e7; border-left: 4px solid var(--warn); }
+  .callout-success { background: var(--teal-soft); border-left: 4px solid var(--teal); }
+  .callout-danger { background: #fde8e8; border-left: 4px solid var(--danger); }
+  .callout-icon { font-size: 1.2rem; flex-shrink: 0; margin-top: 2px; }
+  .callout-content { font-size: 0.9rem; color: var(--gray-700); line-height: 1.6; }
+
+  /* ── REFLECTION SECTION ── */
+  #reflexion { background: var(--white); }
+  .reflection-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
+  .reflection-card {
+    border-radius: var(--radius-lg); padding: 28px;
+    position: relative; overflow: hidden;
+  }
+  .reflection-card::before {
+    content: attr(data-icon); position: absolute; top: -10px; right: -4px;
+    font-size: 5rem; opacity: 0.08;
+  }
+  .rc-blue { background: linear-gradient(135deg, #e8f4fd, #d1eaf7); border: 1px solid #b3d9f2; }
+  .rc-green { background: linear-gradient(135deg, #e8f8f5, #d1f0e8); border: 1px solid #a2e4d0; }
+  .rc-orange { background: linear-gradient(135deg, #fef9e7, #fdeeb9); border: 1px solid #f9d66f; }
+  .rc-purple { background: linear-gradient(135deg, #f3f0fa, #e8e0f5); border: 1px solid #c9bce8; }
+  .reflection-card h3 { font-family: 'Playfair Display', serif; font-size: 1.15rem; color: var(--navy); margin-bottom: 14px; }
+  .reflection-card ul { list-style: none; padding: 0; }
+  .reflection-card li { padding: 6px 0; font-size: 0.9rem; color: var(--gray-700); border-bottom: 1px solid rgba(0,0,0,0.05); display: flex; gap: 8px; }
+  .reflection-card li:last-child { border-bottom: none; }
+
+  /* ── CONCLUSIONS ── */
+  #conclusiones { background: linear-gradient(160deg, var(--navy) 0%, var(--blue-deep) 100%); }
+  #conclusiones .section-title { color: var(--white); }
+  #conclusiones .section-eyebrow { color: var(--blue-light); }
+  .conclusion-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
+  .conclusion-card {
+    background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.12);
+    border-radius: var(--radius-lg); padding: 28px; color: var(--white);
+  }
+  .conclusion-card h3 { font-family: 'Playfair Display', serif; font-size: 1.1rem; color: var(--blue-light); margin-bottom: 12px; }
+  .conclusion-card p { color: rgba(255,255,255,0.75); font-size: 0.9rem; }
+  .conclusion-stat {
+    font-family: 'DM Mono', monospace; font-size: 2rem; font-weight: 500;
+    color: var(--teal); line-height: 1; margin-bottom: 6px;
+  }
+  .divider { height: 2px; background: linear-gradient(90deg, var(--blue-accent), var(--teal), transparent); border: none; margin: 48px 0; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--gray-900); color: rgba(255,255,255,0.5);
+    text-align: center; padding: 24px 40px; font-size: 0.82rem;
+  }
+
+  /* ── PRINT ── */
+  @media print {
+    nav, .btn-print { display: none !important; }
+    body { font-size: 12px; }
+    #inicio { min-height: auto; padding: 40px; page-break-after: always; }
+    .tab-panel { display: block !important; page-break-inside: avoid; }
+    .accordion-body { display: block !important; }
+    .tabs-header { display: none; }
+    section { page-break-before: always; }
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 768px) {
+    nav { padding: 0 20px; }
+    .nav-links { display: none; }
+    .section { padding: 60px 20px; }
+    #inicio { padding: 80px 20px 50px; }
+    .tab-btn span:not(.tab-num) { display: none; }
+    .case-header { flex-direction: column; }
+    .route-flow { flex-direction: column; gap: 4px; align-items: flex-start; }
+    .route-arrow { transform: rotate(90deg); }
+  }
+</style>
+</head>
+<body>
+
+<!-- ── NAV ── -->
+<nav>
+  <a class="nav-brand" href="#inicio">
+    <span>⚕</span> Portafolio Clínico
+  </a>
+  <ul class="nav-links">
+    <li><a href="#inicio" class="active">Inicio</a></li>
+    <li><a href="#casos">Casos Clínicos</a></li>
+    <li><a href="#reflexion">Reflexión</a></li>
+    <li><a href="#conclusiones">Conclusiones</a></li>
+  </ul>
+  <button class="btn-print" onclick="window.print()">🖨️ Imprimir PDF</button>
+</nav>
+
+<!-- ── HERO ── -->
+<section id="inicio">
+  <div class="hero-inner">
+    <div class="hero-badge">🎓 Educación Médica · Bioquímica Clínica</div>
+    <h1 class="hero-title">Portafolio Clínico<br><em>Digital</em></h1>
+    <p class="hero-sub">Análisis fisiopatológico y bioquímico de casos clínicos con enfoque en nutrición, metabolismo y sustentabilidad alimentaria.</p>
+    <div class="hero-cards">
+      <div class="hero-card">
+        <div class="hero-card-num">03</div>
+        <div class="hero-card-label">Casos clínicos documentados</div>
+      </div>
+      <div class="hero-card">
+        <div class="hero-card-num">12+</div>
+        <div class="hero-card-label">Biomarcadores analizados</div>
+      </div>
+      <div class="hero-card">
+        <div class="hero-card-num">72%</div>
+        <div class="hero-card-label">Reducción en GEI con dietas vegetales</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── CASOS ── -->
+<section id="casos" class="section">
+  <div class="section-inner">
+    <div class="section-header">
+      <div class="section-eyebrow">// 01 — Análisis</div>
+      <h2 class="section-title">Casos <span>Clínicos</span></h2>
+    </div>
+
+    <div class="tabs-wrapper">
+      <div class="tabs-header">
+        <button class="tab-btn active" onclick="switchTab(0)">
+          <span class="tab-num">1</span><span>Carlos M.</span>
+        </button>
+        <button class="tab-btn" onclick="switchTab(1)">
+          <span class="tab-num">2</span><span>María G.</span>
+        </button>
+        <button class="tab-btn" onclick="switchTab(2)">
+          <span class="tab-num">3</span><span>Andrea L.</span>
+        </button>
+      </div>
+
+      <!-- CASO 1 -->
+      <div class="tab-panel active" id="panel-0">
+        <div class="case-header">
+          <div class="case-avatar">👨</div>
+          <div>
+            <div class="case-title">Carlos Mendoza</div>
+            <div class="case-meta">
+              <span class="case-tag">45 años</span>
+              <span class="case-tag">Sexo masculino</span>
+              <span class="case-tag">Síndrome metabólico</span>
+              <span class="case-tag">Obesidad grado I</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="accordion">
+          <div class="accordion-item">
+            <button class="accordion-btn open" onclick="toggleAcc(this)">
+              <div class="accordion-icon">📋</div>
+              Descripción del Caso
+              <span class="accordion-arrow">▼</span>
+            </button>
+            <div class="accordion-body open">
+              <p>Carlos es un profesional de 45 años que trabaja largas jornadas en oficina. Acude a consulta por fatiga crónica, aumento progresivo de peso en los últimos 3 años y cefalea matutina recurrente. Refiere sedentarismo marcado y dieta alta en carbohidratos refinados y grasas saturadas.</p>
+              <p>El paciente no tiene diagnósticos previos, pero su historia familiar incluye diabetes tipo 2 paterna e hipertensión arterial materna. No fuma; consume alcohol socialmente (2–3 veces por semana, 2–4 unidades).</p>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <button class="accordion-btn" onclick="toggleAcc(this)">
+              <div class="accordion-icon">🔬</div>
+              Datos Relevantes
+              <span class="accordion-arrow">▼</span>
+            </button>
+            <div class="accordion-body">
+              <div class="info-grid">
+                <div class="info-card"><div class="info-card-label">Peso / Talla</div><div class="info-card-value">92 kg / 1.73 m</div></div>
+                <div class="info-card"><div class="info-card-label">IMC</div><div class="info-card-value">30.7 kg/m²</div></div>
+                <div class="info-card"><div class="info-card-label">PA</div><div class="info-card-value">138/88 mmHg</div></div>
+                <div class="info-card"><div class="info-card-label">Cintura abdominal</div><div class="info-card-value">104 cm</div></div>
+              </div>
+              <div class="table-wrapper">
+                <table>
+                  <thead><tr><th>Biomarcador</th><th>Resultado</th><th>Referencia</th><th>Estado</th></tr></thead>
+                  <tbody>
+                    <tr><td>Glucosa en ayuno</td><td>108 mg/dL</td><td>70–99 mg/dL</td><td><span class="tag-val"><span class="dot dot-warn"></span>Elevada</span></td></tr>
+                    <tr><td>HbA1c</td><td>5.9%</td><td>&lt;5.7%</td><td><span class="tag-val"><span class="dot dot-warn"></span>Prediabético</span></td></tr>
+                    <tr><td>Triglicéridos</td><td>210 mg/dL</td><td>&lt;150 mg/dL</td><td><span class="tag-val"><span class="dot dot-danger"></span>Alto</span></td></tr>
+                    <tr><td>HDL-C</td><td>38 mg/dL</td><td>&gt;40 mg/dL</td><td><span class="tag-val"><span class="dot dot-warn"></span>Bajo</span></td></tr>
+                    <tr><td>LDL-C</td><td>142 mg/dL</td><td>&lt;100 mg/dL</td><td><span class="tag-val"><span class="dot dot-danger"></span>Elevado</span></td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <button class="accordion-btn" onclick="toggleAcc(this)">
+              <div class="accordion-icon">🧠</div>
+              Análisis Clínico
+              <span class="accordion-arrow">▼</span>
+            </button>
+            <div class="accordion-body">
+              <div class="callout callout-warn">
+                <div class="callout-icon">⚠️</div>
+                <div class="callout-content"><strong>Resistencia a la insulina periférica:</strong> El perfil de glucosa, triglicéridos y HDL bajo configura un síndrome metabólico (criterios ATP-III). El exceso de carbohidratos refinados favorece la lipogénesis de novo hepática, elevando los triglicéridos.</div>
+              </div>
+              <p>La hiperactivación de la glucólisis seguida de lipogénesis de novo activa SREBP-1c, aumentando la síntesis de ácidos grasos de cadena larga. El déficit de actividad física reduce la expresión de GLUT4 en músculo, agravando la resistencia insulínica.</p>
+              <p>El consumo de alcohol interfiere con el ciclo de Krebs al elevar el cociente NADH/NAD⁺, desviando el acetil-CoA hacia la cetogénesis y síntesis de ácidos grasos en lugar de la β-oxidación.</p>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <button class="accordion-btn" onclick="toggleAcc(this)">
+              <div class="accordion-icon">🗺️</div>
+              Ruta Metabólica, Diagnóstico y Plan
+              <span class="accordion-arrow">▼</span>
+            </button>
+            <div class="accordion-body">
+              <h4>Ruta Metabólica Implicada</h4>
+              <div class="route-box">
+                <div class="route-flow">
+                  <div class="route-node">CHO Refinados ↑</div>
+                  <div class="route-arrow">→</div>
+                  <div class="route-node highlight">Glucólisis ↑↑</div>
+                  <div class="route-arrow">→</div>
+                  <div class="route-node">Acetil-CoA ↑</div>
+                  <div class="route-arrow">→</div>
+                  <div class="route-node danger">Lipogénesis ↑</div>
+                  <div class="route-arrow">→</div>
+                  <div class="route-node danger">TG ↑ / HDL ↓</div>
+                </div>
+              </div>
+              <h4 style="margin-top:16px;">Diagnóstico</h4>
+              <p>Síndrome metabólico (NCEP-ATP III), obesidad grado I, prediabetes, dislipidemia aterogénica.</p>
+              <h4>Plan de Intervención</h4>
+              <ul>
+                <li>Reducir ingesta calórica al 20% del TDEE. Limitar CHO simples (&lt;25% de calorías).</li>
+                <li>Incrementar fibra dietética a 30 g/día (legumbres, avena, vegetales).</li>
+                <li>Actividad física aeróbica moderada 150 min/semana + 2 sesiones de resistencia.</li>
+                <li>Restricción de alcohol a máximo 1 unidad/día.</li>
+                <li>Control en 3 meses con perfil lipídico y HOMA-IR.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CASO 2 -->
+      <div class="tab-panel" id="panel-1">
+        <div class="case-header">
+          <div class="case-avatar">👩</div>
+          <div>
+            <div class="case-title">María González</div>
+            <div class="case-meta">
+              <span class="case-tag">32 años</span>
+              <span class="case-tag">Sexo femenino</span>
+              <span class="case-tag">Anemia ferropénica</span>
+              <span class="case-tag">Dieta vegetariana restrictiva</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="accordion">
+          <div class="accordion-item">
+            <button class="accordion-btn open" onclick="toggleAcc(this)">
+              <div class="accordion-icon">📋</div>
+              Descripción del Caso
+              <span class="accordion-arrow">▼</span>
+            </button>
+            <div class="accordion-body open">
+              <p>María, de 32 años, acude por fatiga intensa, palidez y palpitaciones ocasionales desde hace 6 meses. Refiere dieta vegetariana estricta iniciada hace 2 años, sin suplementación. Sus comidas se basan principalmente en cereales refinados y lácteos, con bajo consumo de legumbres y vegetales de hoja verde.</p>
+              <p>Tiene menstruaciones abundantes (ciclos regulares de 28 días, duración 6–7 días). Niega sangrado digestivo u otros focos de pérdida de hierro.</p>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <button class="accordion-btn" onclick="toggleAcc(this)">
+              <div class="accordion-icon">🔬</div>
+              Datos Relevantes
+              <span class="accordion-arrow">▼</span>
+            </button>
+            <div class="accordion-body">
+              <div class="table-wrapper">
+                <table>
+                  <thead><tr><th>Biomarcador</th><th>Resultado</th><th>Referencia</th><th>Estado</th></tr></thead>
+                  <tbody>
+                    <tr><td>Hemoglobina</td><td>9.8 g/dL</td><td>12–16 g/dL (♀)</td><td><span class="tag-val"><span class="dot dot-danger"></span>Anemia moderada</span></td></tr>
+                    <tr><td>Ferritina sérica</td><td>6 ng/mL</td><td>12–150 ng/mL</td><td><span class="tag-val"><span class="dot dot-danger"></span>Depletada</span></td></tr>
+                    <tr><td>Hierro sérico</td><td>38 µg/dL</td><td>60–160 µg/dL</td><td><span class="tag-val"><span class="dot dot-danger"></span>Bajo</span></td></tr>
+                    <tr><td>TIBC</td><td>490 µg/dL</td><td>250–370 µg/dL</td><td><span class="tag-val"><span class="dot dot-danger"></span>Elevada</span></td></tr>
+                    <tr><td>VCM</td><td>72 fL</td><td>80–100 fL</td><td><span class="tag-val"><span class="dot dot-danger"></span>Microcitosis</span></td></tr>
+                    <tr><td>Vitamina B12</td><td>215 pg/mL</td><td>200–900 pg/mL</td><td><span class="tag-val"><span class="dot dot-warn"></span>Límite inferior</span></td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <button class="accordion-btn" onclick="toggleAcc(this)">
+              <div class="accordion-icon">🧠</div>
+              Análisis Clínico
+              <span class="accordion-arrow">▼</span>
+            </button>
+            <div class="accordion-body">
+              <div class="callout callout-danger">
+                <div class="callout-icon">🔴</div>
+                <div class="callout-content"><strong>Déficit de hierro hemo:</strong> La dieta vegetariana sin planificación provee principalmente hierro no hemo (Fe³⁺), cuya biodisponibilidad es del 2–20% versus el 15–35% del hierro hemo. La ausencia de vitamina C como potenciador y el alto consumo de fitatos en cereales refinados inhiben la absorción duodenal.</div>
+              </div>
+              <p>La eritropoyesis se ve comprometida por la deficiencia de hierro: la síntesis del grupo hemo (succinil-CoA + glicina → protoporfirina → hemo) queda truncada. La ferritina refleja las reservas depletadas y la TIBC elevada indica la compensación homeostática.</p>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <button class="accordion-btn" onclick="toggleAcc(this)">
+              <div class="accordion-icon">🗺️</div>
+              Ruta Metabólica, Diagnóstico y Plan
+              <span class="accordion-arrow">▼</span>
+            </button>
+            <div class="accordion-body">
+              <h4>Síntesis del Grupo Hemo</h4>
+              <div class="route-box">
+                <div class="route-flow">
+                  <div class="route-node">Succinil-CoA + Gli</div>
+                  <div class="route-arrow">→</div>
+                  <div class="route-node highlight">δ-ALA Sintasa</div>
+                  <div class="route-arrow">→</div>
+                  <div class="route-node">Protoporfirina IX</div>
+                  <div class="route-arrow">→</div>
+                  <div class="route-node danger">Fe²⁺ ↓↓</div>
+                  <div class="route-arrow">→</div>
+                  <div class="route-node danger">Hemo ↓</div>
+                </div>
+              </div>
+              <h4 style="margin-top:16px;">Plan de Intervención</h4>
+              <ul>
+                <li>Suplementación con sulfato ferroso 150–200 mg/día (en ayunas con vitamina C 500 mg).</li>
+                <li>Incorporar fuentes vegetales ricas en hierro no hemo: legumbres, espinaca, quinoa, tofu.</li>
+                <li>Suplementar B12 (cianocobalamina 1000 µg/día oral) para prevención.</li>
+                <li>Reevaluar hemograma y ferritina en 8 semanas; hierro endovenoso si no hay respuesta.</li>
+                <li>Derivación a nutricionista especializada en dietas vegetarianas.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CASO 3 — ANDREA LÓPEZ (CASO PRINCIPAL) -->
+      <div class="tab-panel" id="panel-2">
+        <div class="case-header">
+          <div class="case-avatar">👩‍⚕️</div>
+          <div>
+            <div class="case-title">Andrea López</div>
+            <div class="case-meta">
+              <span class="case-tag">28 años</span>
+              <span class="case-tag">Sexo femenino</span>
+              <span class="case-tag">Disfunción renal subclínica</span>
+              <span class="case-tag">Hiperuricemia</span>
+              <span class="case-tag">Dieta hiperproteica</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="callout callout-info">
+          <div class="callout-icon">ℹ️</div>
+          <div class="callout-content"><strong>Contexto:</strong> Andrea es deportista aficionada (entrena 5 días/semana) que sigue una dieta basada en pollo y <em>whey protein</em> como principal estrategia de hipertrofia. La monotonía dietética y el exceso de proteína animal configuran un patrón de riesgo renal y metabólico relevante para este análisis.</div>
+        </div>
+
+        <div class="accordion">
+          <div class="accordion-item">
+            <button class="accordion-btn open" onclick="toggleAcc(this)">
+              <div class="accordion-icon">📋</div>
+              Descripción del Caso
+              <span class="accordion-arrow">▼</span>
+            </button>
+            <div class="accordion-body open">
+              <p>Andrea López, 28 años, acude a consulta de nutrición por recomendación médica tras resultados alterados en un chequeo de rutina. Presenta una dieta <strong>monótona y ultraproteica</strong>: 6–7 comidas al día, todas centradas en pechuga de pollo hervida y batidos de <em>whey protein</em> (3–4 scoops/día, ~80 g proteína de suero adicional).</p>
+              <p>Niega consumo de frutas, verduras y legumbres de manera habitual. Refiere leve dolor lumbar bilateral no irradiado, sin fiebre ni disuria. La ingesta hídrica es baja (~1.2 L/día), insuficiente para la demanda de su actividad física.</p>
+              <p>El patrón alimentario descrito —dominado por ultraprocesados proteicos y proteína animal en exceso— <strong>altera rutas clave como la glucólisis</strong> (al priorizar la gluconeogénesis desde aminoácidos), la función renal (por hiperfiltración glomerular crónica) y el metabolismo de las purinas.</p>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <button class="accordion-btn" onclick="toggleAcc(this)">
+              <div class="accordion-icon">🔬</div>
+              Datos Relevantes
+              <span class="accordion-arrow">▼</span>
+            </button>
+            <div class="accordion-body">
+              <div class="info-grid">
+                <div class="info-card"><div class="info-card-label">Peso / Talla</div><div class="info-card-value">62 kg / 1.66 m</div></div>
+                <div class="info-card"><div class="info-card-label">IMC</div><div class="info-card-value">22.5 kg/m²</div></div>
+                <div class="info-card"><div class="info-card-label">Ingesta proteica</div><div class="info-card-value">~3.8 g/kg/día</div></div>
+                <div class="info-card"><div class="info-card-label">Hidratación</div><div class="info-card-value">~1.2 L/día ↓</div></div>
+              </div>
+              <div class="table-wrapper">
+                <table>
+                  <thead><tr><th>Biomarcador</th><th>Resultado</th><th>Referencia</th><th>Estado</th></tr></thead>
+                  <tbody>
+                    <tr><td>Creatinina sérica</td><td><strong>1.3 mg/dL</strong></td><td>0.5–1.1 mg/dL (♀)</td><td><span class="tag-val"><span class="dot dot-danger"></span>Elevada</span></td></tr>
+                    <tr><td>Ácido úrico</td><td><strong>7.8 mg/dL</strong></td><td>&lt;6.0 mg/dL (♀)</td><td><span class="tag-val"><span class="dot dot-danger"></span>Hiperuricemia</span></td></tr>
+                    <tr><td>TFG estimada (CKD-EPI)</td><td>74 mL/min/1.73m²</td><td>&gt;90 mL/min/1.73m²</td><td><span class="tag-val"><span class="dot dot-warn"></span>Reducida (G2)</span></td></tr>
+                    <tr><td>BUN</td><td>28 mg/dL</td><td>7–20 mg/dL</td><td><span class="tag-val"><span class="dot dot-warn"></span>Elevado</span></td></tr>
+                    <tr><td>Proteinuria (orina 24h)</td><td>220 mg/día</td><td>&lt;150 mg/día</td><td><span class="tag-val"><span class="dot dot-warn"></span>Microproteinuria</span></td></tr>
+                    <tr><td>Fósforo sérico</td><td>4.8 mg/dL</td><td>2.5–4.5 mg/dL</td><td><span class="tag-val"><span class="dot dot-warn"></span>Límite alto</span></td></tr>
+                    <tr><td>Glucosa en ayuno</td><td>84 mg/dL</td><td>70–99 mg/dL</td><td><span class="tag-val"><span class="dot dot-ok"></span>Normal</span></td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <button class="accordion-btn" onclick="toggleAcc(this)">
+              <div class="accordion-icon">🧠</div>
+              Análisis Clínico — Fisiopatología y Fundamento Bioquímico
+              <span class="accordion-arrow">▼</span>
+            </button>
+            <div class="accordion-body">
+              <h4>Hiperfiltración Glomerular por Proteína Animal Excesiva</h4>
+              <div class="callout callout-danger">
+                <div class="callout-icon">🫘</div>
+                <div class="callout-content">
+                  <strong>Análisis fisiopatológico:</strong> El consumo crónico y elevado de proteínas animales (≈3.8 g/kg/día, muy por encima del umbral de 1.6 g/kg/día recomendado para deportistas) genera una <strong>hiperfiltración glomerular</strong>. Este mecanismo implica vasodilatación de la arteriola aferente mediada por IGF-1, glucagón y aminoácidos ramificados, que eleva la presión intraglomerular. Con el tiempo, esto lesiona la membrana basal glomerular y reduce la tasa de filtración. La <strong>creatinina en 1.3 mg/dL</strong> es un marcador directo de esta hiperfiltración progresiva con incipiente daño funcional renal en una mujer joven y normo-peso.
+                </div>
+              </div>
+
+              <h4>Saturación de Vías de Excreción de Purinas</h4>
+              <div class="callout callout-warn">
+                <div class="callout-icon">🧬</div>
+                <div class="callout-content">
+                  <strong>Fundamento bioquímico:</strong> El exceso de <strong>purinas</strong> provenientes de la dieta monótona de pollo y <em>whey protein</em> sobrecarga la vía del catabolismo purínico: <em>Adenosina/Guanosina → AMP/GMP → IMP → Hipoxantina → Xantina → Ácido Úrico</em> (catalizado por la xantina oxidasa). El riñón —ya con función comprometida— no logra excretar eficientemente el urato, saturando las vías de excreción renal. El resultado es una <strong>hiperuricemia de 7.8 mg/dL</strong>, que supera el umbral de saturación del urato monosódico (6.8 mg/dL) y eleva el riesgo de cristalización articular (gota) y nefropatía úrica.
+                </div>
+              </div>
+
+              <p>Adicionalmente, el desplazamiento de la glucólisis por el exceso de sustratos proteicos activa la <strong>gluconeogénesis</strong> desde aminoácidos glucogénicos (alanina, glutamina), generando una carga nitrogenada extra que el ciclo de la urea debe procesar, elevando el BUN.</p>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <button class="accordion-btn" onclick="toggleAcc(this)">
+              <div class="accordion-icon">🗺️</div>
+              Ruta Metabólica, Diagnóstico y Plan de Intervención
+              <span class="accordion-arrow">▼</span>
+            </button>
+            <div class="accordion-body">
+              <h4>Ruta del Catabolismo Purínico (Alterada)</h4>
+              <div class="route-box">
+                <div class="route-flow">
+                  <div class="route-node highlight">Pollo + Whey (Purinas ↑↑)</div>
+                  <div class="route-arrow">→</div>
+                  <div class="route-node">AMP / GMP</div>
+                  <div class="route-arrow">→</div>
+                  <div class="route-node">Hipoxantina</div>
+                  <div class="route-arrow">→</div>
+                  <div class="route-node">Xantina Oxidasa</div>
+                  <div class="route-arrow">→</div>
+                  <div class="route-node danger">Ác. Úrico 7.8 ↑</div>
+                  <div class="route-arrow">→</div>
+                  <div class="route-node danger">Excreción Renal ↓</div>
+                </div>
+              </div>
+
+              <h4 style="margin-top:20px;">Ruta Glomerular</h4>
+              <div class="route-box">
+                <div class="route-flow">
+                  <div class="route-node highlight">Proteína animal ↑↑</div>
+                  <div class="route-arrow">→</div>
+                  <div class="route-node">IGF-1 / Glucagón ↑</div>
+                  <div class="route-arrow">→</div>
+                  <div class="route-node danger">Hiperfiltración glomerular</div>
+                  <div class="route-arrow">→</div>
+                  <div class="route-node danger">Creatinina 1.3 ↑</div>
+                  <div class="route-arrow">→</div>
+                  <div class="route-node danger">TFG ↓ (74)</div>
+                </div>
+              </div>
+
+              <h4 style="margin-top:20px;">Diagnóstico</h4>
+              <p>Hiperuricemia (7.8 mg/dL), disfunción renal subclínica estadio G2 (TFG 74 mL/min), microproteinuria, BUN elevado. Secundarios a dieta hiperproteica monótona basada en proteína animal.</p>
+
+              <h4>Plan de Intervención — Propuesta Nutricional</h4>
+              <div class="callout callout-success">
+                <div class="callout-icon">🌱</div>
+                <div class="callout-content">
+                  <strong>Sustitución proteica estratégica:</strong> La evidencia científica reciente muestra que <strong>sustituir tan solo el 3% de las calorías de origen animal por fuentes proteicas vegetales</strong> (legumbres como lentejas y garbanzos, frutos secos, tofu/edamame de soja) se asocia con una reducción significativa del riesgo de mortalidad cardiovascular y una menor carga de filtración renal, <strong>sin comprometer la calidad proteica ni el rendimiento deportivo</strong> cuando se combinan correctamente las fuentes vegetales.
+                </div>
+              </div>
+              <ul>
+                <li>Reducir ingesta proteica a <strong>1.6–2.0 g/kg/día</strong> (máximo recomendado para atletas de fuerza).</li>
+                <li>Reemplazar 1–2 comidas de pollo por legumbres (lentejas, garbanzos, edamame) + cereal integral para perfil de aminoácidos completo.</li>
+                <li>Eliminar la suplementación excesiva con <em>whey</em>: máximo 1 scoop/día post-entrenamiento.</li>
+                <li>Incrementar hidratación a 35–40 mL/kg/día (≈2.2–2.5 L/día) para facilitar la excreción de urato.</li>
+                <li>Reducir alimentos con alto índice de purinas (vísceras, embutidos, anchoas).</li>
+                <li>Control mensual de creatinina, TFG y ácido úrico durante 6 meses.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- SUSTENTABILIDAD -->
+        <div style="margin-top: 32px;">
+          <div class="section-eyebrow">// Dimensión ambiental</div>
+          <h3 style="font-family: 'Playfair Display', serif; font-size: 1.4rem; color: var(--navy); margin: 8px 0 20px;">Sustentabilidad de la Transición Proteica</h3>
+
+          <div class="callout callout-success">
+            <div class="callout-icon">🌍</div>
+            <div class="callout-content">
+              <strong>Proteínas vegetales y entomofagia como alternativas sustentables:</strong> La transición hacia proteínas vegetales (legumbres, soja, frutos secos, semillas) y la incorporación de la <strong>entomofagia</strong> —consumo de insectos como grillos, saltamontes y larvas, ricos en proteína completa (55–70% proteína/peso seco)— representan alternativas con una <strong>huella hídrica y de carbono dramáticamente menor</strong> en comparación con la carne de vacuno. Producir 1 kg de proteína de res requiere ~15,000 L de agua; los grillos necesitan apenas ~2,300 L, y las legumbres menos de ~700 L.
+            </div>
+          </div>
+
+          <div class="info-grid">
+            <div class="info-card" style="text-align:center;">
+              <div class="info-card-label">Huella hídrica (vacuno)</div>
+              <div style="font-size:1.6rem; font-family:'DM Mono',monospace; color:var(--danger); font-weight:600;">15,000 L</div>
+              <div style="font-size:0.78rem;color:var(--gray-500);">por kg de proteína</div>
+            </div>
+            <div class="info-card" style="text-align:center;">
+              <div class="info-card-label">Huella hídrica (insectos)</div>
+              <div style="font-size:1.6rem; font-family:'DM Mono',monospace; color:var(--warn); font-weight:600;">2,300 L</div>
+              <div style="font-size:0.78rem;color:var(--gray-500);">por kg de proteína</div>
+            </div>
+            <div class="info-card" style="text-align:center;">
+              <div class="info-card-label">Huella hídrica (legumbres)</div>
+              <div style="font-size:1.6rem; font-family:'DM Mono',monospace; color:var(--success); font-weight:600;">&lt;700 L</div>
+              <div style="font-size:0.78rem;color:var(--gray-500);">por kg de proteína</div>
+            </div>
+            <div class="info-card" style="text-align:center;">
+              <div class="info-card-label">Reducción GEI (dieta mediterránea/plant-based)</div>
+              <div style="font-size:1.6rem; font-family:'DM Mono',monospace; color:var(--teal); font-weight:600;">hasta 72%</div>
+              <div style="font-size:0.78rem;color:var(--gray-500);">de emisiones GEI</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider" style="margin:0; border: none; height:2px; background: linear-gradient(90deg, transparent, var(--gray-300), transparent);">
+
+<!-- ── REFLEXIÓN ── -->
+<section id="reflexion" class="section">
+  <div class="section-inner">
+    <div class="section-header">
+      <div class="section-eyebrow">// 02 — Metacognición</div>
+      <h2 class="section-title">Reflexión y <span>Autoevaluación</span></h2>
+    </div>
+
+    <div class="reflection-grid">
+      <div class="reflection-card rc-blue" data-icon="📚">
+        <h3>Aprendizajes Clave</h3>
+        <ul>
+          <li><span>→</span>La hiperfiltración glomerular crónica como mecanismo fisiopatológico de la nefropatía por dieta hiperproteica.</li>
+          <li><span>→</span>La vía del catabolismo purínico y su relación con la hiperuricemia secundaria al exceso de proteína animal.</li>
+          <li><span>→</span>El rol de la sustitución del 3% de calorías animales por vegetales en la reducción del riesgo de mortalidad.</li>
+          <li><span>→</span>La entomofagia como alternativa proteica sustentable y nutricionalmente válida.</li>
+        </ul>
+      </div>
+
+      <div class="reflection-card rc-orange" data-icon="⚠">
+        <h3>Áreas de Mejora (Debilidades)</h3>
+        <ul>
+          <li><span>→</span>Integrar con mayor fluidez las rutas bioquímicas con la clínica al momento de la presentación oral.</li>
+          <li><span>→</span>Profundizar en el cálculo de la TFG y sus implicaciones por estadios (CKD-EPI vs MDRD).</li>
+          <li><span>→</span>Ampliar el conocimiento sobre interacciones farmacológicas en pacientes con hiperuricemia (alopurinol, febuxostat).</li>
+          <li><span>→</span>Mejorar la comunicación empática con el paciente deportista respecto a cambios en su dieta.</li>
+        </ul>
+      </div>
+
+      <div class="reflection-card rc-green" data-icon="✓">
+        <h3>Fortalezas Identificadas</h3>
+        <ul>
+          <li><span>→</span>Capacidad para integrar biomarcadores con mecanismos fisiopatológicos en los tres casos.</li>
+          <li><span>→</span>Enfoque holístico que incluye la dimensión ambiental y de sustentabilidad del sistema alimentario.</li>
+          <li><span>→</span>Habilidad para proponer intervenciones escalonadas y basadas en evidencia.</li>
+          <li><span>→</span>Trabajo colaborativo efectivo en la construcción del portafolio y los casos.</li>
+        </ul>
+      </div>
+
+      <div class="reflection-card rc-purple" data-icon="🎯">
+        <h3>Proyección de Mejora</h3>
+        <ul>
+          <li><span>→</span>Realizar talleres de interpretación de perfil renal y urinario (orina de 24h, cociente P/Cr).</li>
+          <li><span>→</span>Elaborar un caso clínico de nefrolitiasis por urato como profundización.</li>
+          <li><span>→</span>Incorporar el análisis de dietas con índice PRAL para valorar la carga ácida renal.</li>
+          <li><span>→</span>Participar en simulaciones de consulta nutricional con actores entrenados.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── CONCLUSIONES ── -->
+<section id="conclusiones" class="section">
+  <div class="section-inner">
+    <div class="section-header">
+      <div class="section-eyebrow">// 03 — Síntesis</div>
+      <h2 class="section-title">Conclusiones</h2>
+    </div>
+
+    <div class="conclusion-grid">
+      <div class="conclusion-card">
+        <h3>Impacto Metabólico de la Dieta Hiperproteica</h3>
+        <p>La ingesta crónica de proteína animal en exceso no solo eleva marcadores renales como la creatinina y el BUN, sino que desbalancea rutas fundamentales como la glucólisis, la gluconeogénesis y el ciclo de la urea, generando un fenotipo metabólico de riesgo incluso en personas jóvenes y físicamente activas.</p>
+      </div>
+      <div class="conclusion-card">
+        <div class="conclusion-stat">3%</div>
+        <h3>Pequeño Cambio, Gran Impacto</h3>
+        <p>Reemplazar solo el 3% de las calorías de proteína animal por fuentes vegetales reduce significativamente el riesgo de mortalidad y la carga glomerular. Esta es una de las intervenciones dietéticas de mayor relación beneficio/esfuerzo documentadas en la literatura reciente.</p>
+      </div>
+      <div class="conclusion-card">
+        <div class="conclusion-stat">72%</div>
+        <h3>Reducción de Emisiones con Dietas Vegetales</h3>
+        <p>Los patrones alimentarios basados en plantas —como la dieta mediterránea o las dietas totalmente vegetales— logran reducir las emisiones de gases de efecto invernadero hasta en un 72% respecto a dietas omnívoras convencionales, posicionando la nutrición como una herramienta de salud planetaria.</p>
+      </div>
+      <div class="conclusion-card">
+        <h3>Sustentabilidad como Criterio Clínico</h3>
+        <p>Las recomendaciones nutricionales del siglo XXI deben integrar no solo la salud individual sino la sostenibilidad del sistema alimentario. La entomofagia y las proteínas vegetales representan vectores de transición factibles, cultural y nutricionalmente viables, con menor huella hídrica y de carbono.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>Portafolio Clínico Digital · Bioquímica y Nutrición Clínica · Trabajo Colaborativo · 2025</p>
+  <p style="margin-top:6px; font-size:0.75rem; opacity:0.6;">Generado con fines educativos. Los datos de los casos son ficticios y se usan exclusivamente como material de aprendizaje.</p>
+</footer>
+
+<script>
+  // Tabs
+  function switchTab(index) {
+    document.querySelectorAll('.tab-btn').forEach((btn, i) => {
+      btn.classList.toggle('active', i === index);
+    });
+    document.querySelectorAll('.tab-panel').forEach((panel, i) => {
+      panel.classList.toggle('active', i === index);
+    });
+  }
+
+  // Accordion
+  function toggleAcc(btn) {
+    const body = btn.nextElementSibling;
+    const isOpen = btn.classList.contains('open');
+    // Close all in same accordion group
+    const parent = btn.closest('.accordion');
+    if (parent) {
+      parent.querySelectorAll('.accordion-btn.open').forEach(b => {
+        b.classList.remove('open');
+        b.nextElementSibling.classList.remove('open');
+      });
+    }
+    if (!isOpen) {
+      btn.classList.add('open');
+      body.classList.add('open');
+    }
+  }
+
+  // Active nav highlight on scroll
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-links a');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        navLinks.forEach(link => {
+          link.classList.toggle('active', link.getAttribute('href') === '#' + entry.target.id);
+        });
+      }
+    });
+  }, { rootMargin: '-40% 0px -55% 0px' });
+  sections.forEach(s => observer.observe(s));
+</script>
+</body>
+</html>
